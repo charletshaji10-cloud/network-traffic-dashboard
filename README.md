@@ -27,7 +27,8 @@ applying skills from Network Forensics (SIT327) and Cyber Security Analytics
 2. Add your Wireshark capture file as capture.pcapng
 3. Run the app:
    py app.py
-4. Open your browser at http://localhost:5000
+4. Open your browser at https://network-traffic-dashboard.onrender.com
+
 
 ## 📚 Skills Demonstrated
 - Network traffic analysis and packet inspection
