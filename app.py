@@ -1,14 +1,12 @@
-import asyncio
-asyncio.set_event_loop(asyncio.new_event_loop())
-
+import json
 from flask import Flask, render_template
-from analyse import analyse_capture
 
 app = Flask(__name__)
 
 @app.route('/')
 def dashboard():
-    results = analyse_capture('capture.pcapng')
+    with open('data.json', 'r') as f:
+        results = json.load(f)
     return render_template('dashboard.html', data=results)
 
 if __name__ == '__main__':
