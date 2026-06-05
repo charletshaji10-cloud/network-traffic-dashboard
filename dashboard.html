@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Traffic Analyser</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #0a0e1a;
+        color: #e0e0e0;
+        padding: 30px;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 2em;
+        color: #00d4ff;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #888;
+        margin-bottom: 30px;
+        font-size: 0.9em;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: #121828;
+        border: 1px solid #1e2d40;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(0, 212, 255, 0.05);
+      }
+
+      .card h2 {
+        font-size: 1em;
+        color: #00d4ff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #1e2d40;
+        padding-bottom: 10px;
+      }
+
+      .stat-value {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #ffffff;
+      }
+
+      .stat-label {
+        font-size: 0.85em;
+        color: #888;
+        margin-top: 4px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        text-align: left;
+        font-size: 0.8em;
+        color: #888;
+        text-transform: uppercase;
+        padding: 6px 0;
+        border-bottom: 1px solid #1e2d40;
+      }
+
+      td {
+        padding: 10px 0;
+        font-size: 0.9em;
+        border-bottom: 1px solid #0f1520;
+        color: #ccc;
+      }
+
+      td:last-child {
+        text-align: right;
+        color: #00d4ff;
+        font-weight: bold;
+      }
+
+      .bar-container {
+        background: #0f1520;
+        border-radius: 4px;
+        height: 8px;
+        margin-top: 4px;
+      }
+
+      .bar {
+        height: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #00d4ff, #0066ff);
+      }
+
+      .protocol-row {
+        margin-bottom: 12px;
+      }
+
+      .protocol-name {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9em;
+        margin-bottom: 4px;
+      }
+
+      .protocol-name span:last-child {
+        color: #00d4ff;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🔐 Network Traffic Analyser</h1>
+    <p class="subtitle">
+      Live analysis of captured network traffic — Deakin University IT Project
+    </p>
+
+    <div class="grid">
+      <!-- Summary Cards -->
+      <div class="card">
+        <h2>Total Packets</h2>
+        <div class="stat-value">{{ data.total_packets | int }}</div>
+        <div class="stat-label">Packets captured and analysed</div>
+      </div>
+
+      <div class="card">
+        <h2>Data Transferred</h2>
+        <div class="stat-value">{{ data.total_data_mb }} MB</div>
+        <div class="stat-label">Total network data in capture</div>
+      </div>
+
+      <!-- Protocols -->
+      <div class="card">
+        <h2>Protocol Breakdown</h2>
+        {% set max_count = data.protocols[0][1] %} {% for proto, count in
+        data.protocols %}
+        <div class="protocol-row">
+          <div class="protocol-name">
+            <span>{{ proto }}</span>
+            <span>{{ count }}</span>
+          </div>
+          <div class="bar-container">
+            <div
+              class="bar"
+              style="width: {{ (count / max_count * 100) | int }}%"
+            ></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Top Sources -->
+      <div class="card">
+        <h2>Top Source IPs</h2>
+        <table>
+          <tr>
+            <th>IP Address</th>
+            <th>Packets</th>
+          </tr>
+          {% for ip, count in data.top_sources %}
+          <tr>
+            <td>{{ ip }}</td>
+            <td>{{ count }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+
+      <!-- Top Destinations -->
+      <div class="card">
+        <h2>Top Destination IPs</h2>
+        <table>
+          <tr>
+            <th>IP Address</th>
+            <th>Packets</th>
+          </tr>
+          {% for ip, count in data.top_destinations %}
+          <tr>
+            <td>{{ ip }}</td>
+            <td>{{ count }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
